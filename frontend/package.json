@@ -1,0 +1,13 @@
+{
+  "name": "hackathon-frontend",
+  "version": "1.0.0",
+  "description": "Interface pour le projet Hackathon",
+  "main": "index.js",
+  "scripts": {
+    "build": "echo 'Construction terminée' && mkdir -p dist && echo '<h1>Bienvenue sur le Frontend du Hackathon</h1>' > dist/index.html",
+    "start": "serve -s dist"
+  },
+  "dependencies": {
+    "serve": "^14.2.0"
+  }
+}

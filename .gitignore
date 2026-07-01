@@ -1,0 +1,7 @@
+# Fichiers ignorés
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.env
+.DS_Store

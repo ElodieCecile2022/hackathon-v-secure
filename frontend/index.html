@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hackathon V-Secure</title>
+    <style>
+        body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; background-color: #f4f4f9; }
+        .card { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-align: center; }
+        h1 { color: #333; }
+        #message-api { color: #007bff; font-weight: bold; margin-top: 1rem; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Bienvenue sur le portail V-Secure</h1>
+        <p id="message-api">Connexion au backend en cours...</p>
+    </div>
+
+    <script>
+        // On cible l'élément où on veut afficher le message
+        const messageElement = document.getElementById('message-api');
+
+        // Appel à votre backend FastAPI sur le port 8000
+        fetch('http://localhost:8000/')
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Erreur de réseau');
+                }
+                return response.json();
+            })
+            .then(data => {
+                // On affiche le message reçu de l'API
+                messageElement.innerText = "Message du Backend : " + data.message;
+            })
+            .catch(error => {
+                console.error('Erreur:', error);
+                messageElement.innerText = "Erreur : Impossible de contacter le backend.";
+            });
+    </script>
+</body>
+</html>
